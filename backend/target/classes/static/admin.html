@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timevo Store - Admin Control Panel</title>
+    <link class="styles" rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN (using jsdelivr to avoid Tracking Prevention warnings) -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.395.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="glass">
+        <div class="app-container nav-wrapper">
+            <a href="index.html" class="logo">
+                <i data-lucide="shield-check"></i> TIMEVO<span>ADMIN</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a class="nav-link active" id="tab-inventory">Inventory</a></li>
+                    <li><a class="nav-link" id="tab-orders">Customer Orders</a></li>
+                    <li><a href="index.html" class="nav-link">View Storefront</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="logout-btn">
+                    <i data-lucide="log-out"></i> Log Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-container" style="margin-top: 40px;">
+        
+        <!-- Tab 1: Inventory Control -->
+        <section id="inventory-section" class="store-view active">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <div>
+                    <h1 style="font-size: 32px; color: var(--accent);">Inventory Catalog</h1>
+                    <p style="color: var(--text-secondary); margin-top: 4px;">Create, update, and manage products and stock counts.</p>
+                </div>
+                <button class="btn btn-primary" id="add-product-btn">
+                    <i data-lucide="plus-circle"></i> Add New Product
+                </button>
+            </div>
+
+            <!-- Product Admin Table -->
+            <div class="orders-table-wrapper">
+                <table class="luxury-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Brand</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        <!-- Products will be loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tab 2: Customer Orders Oversight -->
+        <section id="orders-section" class="store-view">
+            <div style="margin-bottom: 30px;">
+                <h1 style="font-size: 32px; color: var(--accent);">Customer Order Logs</h1>
+                <p style="color: var(--text-secondary); margin-top: 4px;">Monitor all store sales, update order fulfillment progress, and pull receipts.</p>
+            </div>
+
+            <!-- Customer Orders Table -->
+            <div class="orders-table-wrapper">
+                <table class="luxury-table">
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Date</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                            <th>Total Price</th>
+                            <th>Payment</th>
+                            <th>Fulfillment Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-table-body">
+                        <!-- Customer orders will be loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Product Modal Overlay -->
+    <div class="overlay" id="product-form-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="form-modal-close-btn">&times;</button>
+            <h2 id="form-modal-title" style="font-size: 24px; margin-bottom: 8px; color: var(--accent);">Add Product</h2>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 24px;">Provide watch specifications and inventory levels.</p>
+            
+            <form id="product-form" enctype="multipart/form-data">
+                <input type="hidden" id="form-product-id">
+                
+                <div class="form-group">
+                    <label class="form-label" for="form-brand">Brand</label>
+                    <input type="text" class="form-input" id="form-brand" required placeholder="e.g. Rolex, Omega">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-name">Model Name</label>
+                    <input type="text" class="form-input" id="form-name" required placeholder="e.g. Submariner Date">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-category">Category</label>
+                    <input type="text" class="form-input" id="form-category" required placeholder="e.g. Diver, Chronograph, Dress">
+                </div>
+
+                <div style="display: flex; gap: 16px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="form-price">Price ($)</label>
+                        <input type="number" class="form-input" id="form-price" required step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="form-stock">Stock Quantity</label>
+                        <input type="number" class="form-input" id="form-stock" required min="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-description">Description</label>
+                    <textarea class="form-input" id="form-description" rows="3" placeholder="Enter product details..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-image">Product Image File</label>
+                    <div class="image-upload-wrapper">
+                        <img src="" class="image-preview" id="form-image-preview" style="display: none;" alt="Preview uploading image">
+                        <input type="file" id="form-image" accept="image/*" style="flex: 1; color: var(--text-secondary); font-size: 13px;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px; padding: 12px;" id="form-submit-btn">
+                    Save Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div class="toast" id="toast-banner">
+        <i data-lucide="check-circle" id="toast-icon"></i>
+        <span id="toast-message">Action successful!</span>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

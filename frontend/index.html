@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timevo Store - Premium Luxury Timepieces</title>
+    <!-- GFM Alert, Typography, and Iconography imports -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN (using jsdelivr to avoid Tracking Prevention warnings) -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.395.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="glass">
+        <div class="app-container nav-wrapper">
+            <a href="#" class="logo" id="logo-link">
+                <i data-lucide="watch"></i> TIMEVO<span>STORE</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a class="nav-link active" id="nav-catalog">Catalog</a></li>
+                    <li><a class="nav-link" id="nav-orders" style="display: none;">My Orders</a></li>
+                    <li><a href="admin.html" class="nav-link" id="nav-admin" style="display: none;">Admin Panel</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- User Auth Display -->
+                <button class="btn btn-secondary" id="auth-btn">
+                    <i data-lucide="user"></i> <span id="auth-btn-text">Sign In</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button class="btn-icon" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="badge" id="cart-badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-container">
+        
+        <!-- View 1: Catalog Showcase -->
+        <section id="catalog-view" class="store-view active">
+            <!-- Hero -->
+            <div class="hero">
+                <h1>Crafted For Generations</h1>
+                <p>Explore our curated collection of masterfully engineered luxury timepieces, matching heritage craftsmanship with contemporary elegance.</p>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="search-filter-section glass" style="padding: 24px; border-radius: 12px;">
+                <div class="search-bar-wrapper">
+                    <input type="text" class="search-input" id="search-keyword" placeholder="Search by name, brand, or model...">
+                    <button class="btn btn-primary" id="search-btn">
+                        <i data-lucide="search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="filters-wrapper">
+                    <!-- Category Filter -->
+                    <select class="filter-select" id="filter-category">
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <!-- Brand Filter -->
+                    <select class="filter-select" id="filter-brand">
+                        <option value="">All Brands</option>
+                    </select>
+
+                    <!-- Price Filter -->
+                    <div class="price-range-wrapper">
+                        <input type="number" class="price-input" id="filter-price-min" placeholder="Min $">
+                        <span style="color: var(--text-secondary);">-</span>
+                        <input type="number" class="price-input" id="filter-price-max" placeholder="Max $">
+                    </div>
+
+                    <!-- Reset Filters -->
+                    <button class="btn btn-secondary" id="filter-reset-btn">
+                        <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+        </section>
+
+        <!-- View 2: Cart Checkout View -->
+        <section id="checkout-view" class="store-view">
+            <div style="margin: 40px 0 20px 0;">
+                <button class="btn btn-secondary" id="checkout-back-btn">
+                    <i data-lucide="arrow-left"></i> Back to Catalog
+                </button>
+                <h1 style="margin-top: 20px; font-size: 32px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">Secure Checkout</h1>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Shipping and billing form -->
+                <div class="checkout-form-card">
+                    <h2 style="margin-bottom: 24px; color: var(--accent);"><i data-lucide="truck"></i> Customer Details</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-name">Recipient Full Name</label>
+                            <input type="text" class="form-input" id="checkout-name" required placeholder="e.g. John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-phone">Phone Number</label>
+                            <input type="tel" class="form-input" id="checkout-phone" required placeholder="e.g. +1 555-0199">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-address">Shipping Address</label>
+                            <textarea class="form-input" id="checkout-address" rows="4" required placeholder="Enter street, city, postal code and country..."></textarea>
+                        </div>
+
+                        <h2 style="margin: 32px 0 20px 0; color: var(--accent);"><i data-lucide="credit-card"></i> Payment Method</h2>
+                        <div style="display: flex; gap: 16px;">
+                            <label class="form-input" style="flex: 1; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 14px;">
+                                <input type="radio" name="payment-method" value="COD" checked style="accent-color: var(--accent);">
+                                <span>Cash on Delivery (COD)</span>
+                            </label>
+                            <label class="form-input" style="flex: 1; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 14px;">
+                                <input type="radio" name="payment-method" value="CREDIT_CARD" style="accent-color: var(--accent);">
+                                <span>Credit Card Payment</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 32px; padding: 14px; font-size: 16px;">
+                            <i data-lucide="check-square"></i> Confirm Purchase
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order items summary -->
+                <div class="checkout-summary-card">
+                    <h3 style="margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--accent);">Order Summary</h3>
+                    <div id="checkout-summary-items">
+                        <!-- Summary items loaded via JS -->
+                    </div>
+                    <div style="margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--accent); display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">Total Amount:</span>
+                        <span style="font-size: 20px; font-weight: 700; color: var(--accent);" id="checkout-summary-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 3: Customer Orders View -->
+        <section id="orders-view" class="store-view">
+            <div style="margin: 40px 0 30px 0;">
+                <h1 style="font-size: 32px; border-bottom: 1px solid var(--border); padding-bottom: 12px; color: var(--accent);">
+                    <i data-lucide="package"></i> Order History
+                </h1>
+                <p style="color: var(--text-secondary); margin-top: 8px;">View details of your past purchases and download invoices.</p>
+            </div>
+
+            <div class="orders-table-wrapper">
+                <table class="luxury-table" id="orders-history-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer Name</th>
+                            <th>Total Price</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Invoice</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-history-body">
+                        <!-- Past orders loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-Out Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 style="color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="shopping-cart"></i> Your Cart
+            </h2>
+            <button class="btn-icon" id="cart-close-btn"><i data-lucide="x"></i></button>
+        </div>
+        
+        <div class="cart-items-container" id="cart-items-list">
+            <!-- Cart items loaded via JS -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span class="cart-total-label">Subtotal:</span>
+                <span class="cart-total-value" id="cart-subtotal-val">$0.00</span>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="btn btn-secondary" style="flex: 1;" id="cart-clear-btn">Clear</button>
+                <button class="btn btn-primary" style="flex: 2;" id="cart-checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal Overlay -->
+    <div class="overlay" id="product-detail-modal">
+        <div class="modal-content modal-content-lg">
+            <button class="modal-close" id="detail-modal-close-btn">&times;</button>
+            <div class="product-detail-layout">
+                <div class="detail-img-wrapper">
+                    <img src="" class="detail-img" id="detail-product-image" alt="Product image detail">
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="product-brand" id="detail-product-brand">Rolex</div>
+                        <h2 style="font-size: 28px; margin-bottom: 12px;" id="detail-product-name">Submariner Date</h2>
+                        <div style="color: var(--accent); font-size: 22px; font-weight: bold; margin-bottom: 20px;" id="detail-product-price">$12,500.00</div>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; line-height: 1.6;" id="detail-product-description">
+                            Description text.
+                        </p>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                            <span>Category: <strong id="detail-product-category" style="color: var(--text-secondary);">Diver</strong></span>
+                            <span style="margin: 0 10px;">|</span>
+                            <span>Availability: <strong id="detail-product-stock" style="color: var(--text-secondary);">5 in stock</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div id="detail-product-actions" style="margin-top: 20px; display: flex; gap: 16px; align-items: center;">
+                        <div class="quantity-controls">
+                            <button class="qty-btn" id="detail-qty-minus">-</button>
+                            <span class="qty-value" id="detail-qty-val">1</span>
+                            <button class="qty-btn" id="detail-qty-plus">+</button>
+                        </div>
+                        <button class="btn btn-primary" id="detail-add-to-cart-btn" style="flex: 1;">
+                            <i data-lucide="shopping-bag"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Auth Modal Overlay (Login / Register) -->
+    <div class="overlay" id="auth-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="auth-modal-close-btn">&times;</button>
+            
+            <!-- Login Form Pane -->
+            <div id="login-pane">
+                <h2 style="font-size: 24px; margin-bottom: 8px; color: var(--accent);">Welcome Back</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 24px;">Sign in to view your orders and sync your shopping cart.</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-username">Username</label>
+                        <input type="text" class="form-input" id="login-username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input type="password" class="form-input" id="login-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px; padding: 12px;">
+                        Sign In
+                    </button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px; color: var(--text-secondary); text-align: center;">
+                    New to Timevo Store? <a href="#" id="go-to-register-link" style="color: var(--accent); text-decoration: none; font-weight: bold;">Create an account</a>
+                </p>
+            </div>
+
+            <!-- Register Form Pane -->
+            <div id="register-pane" style="display: none;">
+                <h2 style="font-size: 24px; margin-bottom: 8px; color: var(--accent);">Create Account</h2>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 24px;">Join Timevo Store to manage your purchases and watch list.</p>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label class="form-label" for="register-username">Username</label>
+                        <input type="text" class="form-input" id="register-username" required minlength="3" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-email">Email Address</label>
+                        <input type="email" class="form-input" id="register-email" required placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">Password (min 6 chars)</label>
+                        <input type="password" class="form-input" id="register-password" required minlength="6" placeholder="Create password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px; padding: 12px;">
+                        Register
+                    </button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px; color: var(--text-secondary); text-align: center;">
+                    Already have an account? <a href="#" id="go-to-login-link" style="color: var(--accent); text-decoration: none; font-weight: bold;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div class="toast" id="toast-banner">
+        <i data-lucide="check-circle" id="toast-icon"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 13px;">
+        <div class="app-container">
+            <p>&copy; 2026 Timevo Store. Handcrafted Luxury Horology. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 11px;">Powered by Spring Boot 3.3.1, Java 21, and MySQL</p>
+        </div>
+    </footer>
+
+    <!-- Client Application JavaScript logic -->
+    <script src="app.js"></script>
+</body>
+</html>
